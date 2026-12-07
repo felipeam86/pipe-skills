@@ -33,6 +33,7 @@ The pipeline:
 | `ship` | Rebases, squash-merges, closes the issue, files only the follow-ups that earn an issue, and cleans up the branch and the worktree. | `/pipe-skills:ship ACM-42` |
 | `sweep` | Runs `assess` on every `Backlog` and `Todo` issue, or on the issues you name, reports the verdicts, and applies only the ones you approve: a review comment, a rewrite, a close, or a cancel. | `/pipe-skills:sweep` or `/pipe-skills:sweep #42` |
 | `autonomous-loop` | Implements and ships the issues you name, or every issue of one project in `Todo` state, with no stop for you, from the highest priority, one fresh subagent per issue. It skips an issue that `assess` finds not current, and changes nothing on it. | `/pipe-skills:autonomous-loop` |
+| `release` | Closes a version that has release candidates: validates the last candidate, cuts the release branch, makes the release commit, merges it into the default branch through a pull request, and brings the release back into the development branch. Only the owner starts it. | `/pipe-skills:release 1.4.0` |
 
 Working style:
 
