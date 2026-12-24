@@ -4,6 +4,46 @@ A plugin for Claude Code, Codex and Cursor that runs a spec-to-ship pipeline on 
 
 The plugin also has the working-style skills that the pipeline relies on: give an opinion without changing anything, interview you for a spec, keep documents at their final state, turn corrections into lasting rules, and prepare work that Claude does alone while you are away.
 
+## One example
+
+Say a nightly job exports the orders of the day to a CSV file. Finance says that orders at exactly midnight are missing. Here is how one issue goes from idea to merge. First [install](#install) the plugin and run `setup` in the project: see [Setup](#setup). The commands below use the Claude Code names.
+
+1. Run `/pipe-skills:define file an issue: the daily export must include every order of the day`. Check the draft, and give your go. The issue states the acceptance check: the row count of the export equals the row count of the orders table for that day.
+2. Run `/pipe-skills:implement #42`, with your issue number. Claude builds the fix in steps, and runs the check after each step. This is what the check shows for one day:
+
+   | Orders | In the table | First export | After the fix |
+   |---|---:|---:|---:|
+   | Between 00:00:01 and 23:59:59 | 1,204 | 1,204 | 1,204 |
+   | At exactly 00:00:00 | 3 | **0** | 3 |
+   | Total | 1,207 | **1,204** | 1,207 |
+
+   The check fails on the first run. Claude finds that the query uses `created_at > start` and drops the orders at the start of the day. It changes the condition to `>=`, runs the check again, and it passes.
+3. A fresh reviewer reads the change. When no finding is worth another round, Claude stops at the merge gate and shows you the diff and the passing check.
+4. Run `/pipe-skills:ship #42` when you accept the change. Claude squash-merges and closes the issue.
+
+Write the acceptance check into the issue before you start: it lets Claude find and fix its own mistakes with no wait for you.
+
+## Which skill to use
+
+| You want to | Use |
+|---|---|
+| Get an opinion and change nothing | `advise` |
+| Write a specification with Claude's questions | `interview` |
+| Understand a subject, or prepare a decision | `walkthrough` |
+| Turn an idea into an issue | `define` |
+| Check that an old issue still matches the code | `assess`, or `sweep` for all of them |
+| Build one issue and keep the merge for yourself | `implement`, then `ship` |
+| Review a pull request or a branch | `review` |
+| Let Claude build and merge a queue with no stop | `autopilot` |
+| Leave Claude to work alone for hours | `away` |
+| Keep a document at its final state | `final-state` |
+| Make a correction a lasting rule | `promote-rule` |
+
+## Who decides to merge
+
+- With `implement`, you decide. Claude stops at the merge gate, and you run `ship` when you accept the change. Use it for work that is hard to undo.
+- With `autopilot`, Claude decides. It takes only the issues you name by ID, or with no IDs the `Todo` issues that carry the label `autopilot`. It merges each one with no stop for you, so use it for low-risk work. Before a merge that rests on the label, it confirms the label again.
+
 ## Install
 
 Claude Code:
@@ -40,6 +80,8 @@ When you type `implement`, `assess`, `review`, `ship`, or `define` with an issue
 
 ## Skills
 
+The table uses the Claude Code command names. Two skills changed their names: see the [changelog](CHANGELOG.md).
+
 The pipeline:
 
 | Skill | What it does | Example |
@@ -52,8 +94,6 @@ The pipeline:
 | `ship` | Squash-merges, updates the branch with a merge only when GitHub refuses the merge, closes the issue, files only the follow-ups that earn an issue, and removes only the worktree and the branch that the workflow made. | `/pipe-skills:ship ACM-42` |
 | `sweep` | Runs `assess` on every `Backlog` and `Todo` issue, or on the issues you name, reports the verdicts, and applies only the ones you approve: a review comment, a rewrite, a close, or a cancel. | `/pipe-skills:sweep` or `/pipe-skills:sweep #42` |
 | `autopilot` | Implements and ships the issues you name, or with no names the `Todo` issues of one project that have the label `autopilot`, with no stop for you, from the highest priority, one fresh subagent per issue. It fixes the queue at the start, and shows it without a start when you ask for a preview. Before each merge it confirms the project and the label again, and leaves the issue unmerged when it cannot. It skips an issue that `assess` finds not current, and changes nothing on it. It reports the issues as shipped, skipped and unresolved. | `/pipe-skills:autopilot` or `/pipe-skills:autopilot #42 #43` |
-
-`/prd` is now `/define`, and `/autonomous-loop` is now `/autopilot`.
 
 Working style:
 
