@@ -18,3 +18,7 @@
 - A skill names another skill as `pipe-skills:<name>`, and a subagent prompt reads a skill at `<plugin root>/skills/<name>/SKILL.md` with the absolute path of the plugin root, so that the reference holds wherever the plugin is installed.
 - A skill owns its behavior. The `README.md` gives each skill one row with one example, plus the chart, so a new, renamed, or removed skill changes its row in the same commit.
 - A guard in a skill never stops `autopilot`: when the guard asks the user for a go, the loop continues without it, because the loop exists to work through a queue with no stop for the user.
+
+## Releases
+
+- Release a version with the repository skill `release`, in `.agents/skills/release/SKILL.md`, which only the owner starts with `/release X.Y.Z`. It lives outside `skills/`, so that the plugin does not ship it. The manifests hold no version until the owner releases: never set one, and never cut a tag.

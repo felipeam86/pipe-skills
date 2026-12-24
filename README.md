@@ -269,4 +269,6 @@ A reviewer can always find one more edge case, so the bar comes from the issue: 
 - `interview` is the [interview prompt](https://x.com/trq212/status/2005315275026260309) by Thariq Shihipar.
 - Many of the ideas behind this plugin are hevily inspired by [Matt Pocock](https://github.com/mattpocock/skills) and [Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack).
 
+To test a branch or a local clone, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes and migration notes are in [CHANGELOG.md](CHANGELOG.md).
+
 The plugin is under the MIT License, see `LICENSE`.

@@ -1,0 +1,5 @@
+.DS_Store
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/release
