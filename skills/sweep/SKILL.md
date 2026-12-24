@@ -1,12 +1,12 @@
 ---
 name: sweep
-description: Assess every Backlog and Todo issue of a project, or the issues the user names, with one fresh subagent for each issue, report the verdicts, and apply only the verdicts the user approves, as a review comment, a rewrite, a close, or a cancel. Use only when the user runs /pipe-skills:sweep, or says "sweep the backlog", "check the backlog for stale issues", or "apply the verdict of ABC-123".
+description: Assess every Backlog and Todo issue of a project, or the issues the user names, report the verdicts, and apply only the verdicts the user approves, as a review comment, a rewrite, a close, or a cancel. Use only when the user runs /pipe-skills:sweep, or says "sweep the backlog", "check the backlog for stale issues", or "apply the verdict of ABC-123".
 disable-model-invocation: true
 ---
 
 # Sweep the backlog
 
-You are the orchestrator. You do not judge an issue yourself. The project `AGENTS.md`, else its `CLAUDE.md`, names where it tracks work. Resolve this `SKILL.md` through symlinks. Two levels above its directory is `<plugin root>`. Read the tracker file for it, `<plugin root>/trackers/linear.md` or `<plugin root>/trackers/github.md`, and run each operation below as that file says.
+Resolve this `SKILL.md` through symlinks. Two levels above its directory is `<plugin root>`. Read `<plugin root>/trackers/linear.md`, or `<plugin root>/trackers/github.md` for GitHub Issues, for the project tracker and its operations.
 
 Post no comment and change nothing in the tracker before the user approves the rows. This holds also when the user names one issue.
 
@@ -19,9 +19,9 @@ Post no comment and change nothing in the tracker before the user approves the r
 
 ## Assess
 
-Fill in the prompt below for each issue, with the absolute path of `<plugin root>`. When subagents are available, start one fresh subagent for each issue, at most eight at a time, on the model of this session, and do not fork, so that each starts clean. It only reads, so it needs no worktree. When one ends without its report, ask it for the report. Otherwise assess the issues one after another in this session, each from the prompt alone, with no memory of the issue before.
+Fill in the prompt for each issue, using the absolute path of `<plugin root>`. When delegation is available, leave each assessment to a fresh subagent on this session’s model without inherited context. Run at most eight at once. They only read and need no worktrees. Ask for any missing reports. Otherwise follow the same prompt yourself for each issue in sequence.
 
-> Assess the issue `<identifier>` of `<root>`. Read `<plugin root>/skills/assess/SKILL.md` and the tracker file `<tracker file>`, and follow them. The reference branch is `<ref>`, already pulled: do not pull. Change no file and nothing in the tracker. End with this report and nothing more: the verdict and one line of reason; **The code says**, at most five bullets, each with its proof; **Your call**, one question or `none`; **Proposed change**, with the full new text of each section that changes for `drifted`; the checked commit SHA; the checked paths.
+> Assess the issue `<identifier>` of `<root>`. Read `<plugin root>/skills/assess/SKILL.md` and the tracker file, `<plugin root>/trackers/linear.md` or `<plugin root>/trackers/github.md`, and follow them. The reference branch is `<ref>`, already pulled: do not pull. Change no file and nothing in the tracker. End with this report and nothing more: the verdict and one line of reason; **The code says**, at most five bullets, each with its proof; **Your call**, one question or `none`; **Proposed change**, with the full new text of each section that changes for `drifted`; the checked commit SHA; the checked paths.
 
 ## Report
 

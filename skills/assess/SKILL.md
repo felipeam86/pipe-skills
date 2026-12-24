@@ -1,6 +1,6 @@
 ---
 name: assess
-description: Judge whether one Linear or GitHub issue in Backlog or Todo still matches the code and its goal, and give a verdict with the evidence and the change to make. Changes nothing. For a project whose AGENTS.md or CLAUDE.md names where it tracks work. Use when the user says "is ABC-123 still relevant?", "assess #42", "has this issue drifted?", "is this PRD stale?", or runs /pipe-skills:assess in such a project.
+description: Judge whether one Linear or GitHub issue in Backlog or Todo still matches the code and its goal, and give a verdict with the evidence and the change to make. Changes nothing. For a project whose AGENTS.md or CLAUDE.md names where it tracks work. Use when the user says "is ABC-123 still relevant?", "assess ABC-123", "has this issue drifted?", "is this spec stale?", or runs /pipe-skills:assess in such a project.
 disable-model-invocation: false
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: false
 
 An issue that waits can drift from the code that it specifies. Give a verdict on one issue in `Backlog` or `Todo`, with the evidence. Change no file except by the pull of the reference branch, post no comment, and change nothing in the tracker: the session or the skill that ran you applies the verdict after the user approves it, as **Apply a verdict** says. For an issue in another state, say that it is out of scope, and stop.
 
-The project `AGENTS.md`, else its `CLAUDE.md`, names where it tracks work. Resolve this `SKILL.md` through symlinks. Two levels above its directory is `<plugin root>`. Read the tracker file for it, `<plugin root>/trackers/linear.md` or `<plugin root>/trackers/github.md`, and run each operation below as that file says.
+Resolve this `SKILL.md` through symlinks. Two levels above its directory is `<plugin root>`. Read `<plugin root>/trackers/linear.md`, or `<plugin root>/trackers/github.md` for GitHub Issues, for the project tracker and its operations.
 
 ## Read
 

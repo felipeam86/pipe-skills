@@ -4,7 +4,7 @@
 
 Use the [installation commands](README.md#install) with the branch you want to test. Append `#<branch>` to the repository name in Claude Code, or add `--ref <branch>` in Codex or `--git-ref <branch>` in Cursor to the marketplace command.
 
-Claude Code keys an install by the `version` in `.claude-plugin/plugin.json`, so `/plugin update` installs a new commit only after that version changes. A merge without a release does not reach existing installs. See `.agents/skills/release/SKILL.md` for the version rule.
+Until the first release, the manifests hold no version, so each commit of `main` is a new install. `.agents/skills/release/SKILL.md` says what changes after a release.
 
 ## Test a change from a local clone
 
@@ -25,7 +25,3 @@ dest="$HOME/.cursor/plugins/local/pipe-skills"
 mkdir -p "$dest"
 rsync -a --delete .cursor-plugin skills trackers "$dest/"
 ```
-
-## Release
-
-The owner releases with the `release` skill, see `AGENTS.md`.

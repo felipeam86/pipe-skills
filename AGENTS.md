@@ -13,9 +13,9 @@
 ## Skills
 
 - A skill gives the model clear, short instructions on how to behave and why, and leaves the method to the model, because a model follows short, clear instructions well, and each step that the skill prescribes is more text to maintain and to review. The cleanup of `ship` in #8 is the case.
-- A skill reads the values of a project, such as its Linear team and project, from the `AGENTS.md` or the `CLAUDE.md` of that project and never holds them, because the plugin serves every project that installs it.
-- A skill that merges, closes an issue, or deletes a branch sets `disable-model-invocation: true`, so that only the user starts it. `ship` and `autopilot` are the case.
-- A skill names another skill as `pipe-skills:<name>`, and a subagent prompt reads a skill at `<plugin root>/skills/<name>/SKILL.md` with the absolute path of the plugin root, so that the reference holds wherever the plugin is installed.
+- A skill reads the values of a project, such as its Linear team and project, from the `AGENTS.md` or `CLAUDE.md` of that project, as `trackers/linear.md` and `trackers/github.md` say, and never holds them, because the plugin serves every project that installs it.
+- A skill that merges, closes an issue, or deletes a branch sets `disable-model-invocation: true`, and `allow_implicit_invocation: false` in its `agents/openai.yaml` for Codex, so that only the user starts it. `ship` and `autopilot` are the case.
+- A skill names another skill as `pipe-skills:<name>`, and a file of the plugin as `<plugin root>/<path>`, where `<plugin root>` is two directories above the real path of the `SKILL.md`, so that the reference holds wherever the plugin is installed and in every agent.
 - A skill owns its behavior. The `README.md` gives each skill one row with one example, plus the chart, so a new, renamed, or removed skill changes its row in the same commit.
 - A guard in a skill never stops `autopilot`: when the guard asks the user for a go, the loop continues without it, because the loop exists to work through a queue with no stop for the user.
 

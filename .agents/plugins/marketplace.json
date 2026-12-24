@@ -1,11 +1,15 @@
 {
   "name": "pipe-skills",
+  "description": "Plan work in Linear or GitHub Issues, implement an issue in reviewed steps, and ship one change or a queue of issues.",
   "interface": {
-    "displayName": "pipe-skills"
+    "displayName": "pipe-skills",
+    "shortDescription": "Plan work in Linear or GitHub Issues, implement an issue in reviewed steps, and ship one change or a queue of issues.",
+    "developerName": "Felipe Aguirre"
   },
   "plugins": [
     {
       "name": "pipe-skills",
+      "description": "Plan work in Linear or GitHub Issues, implement an issue in reviewed steps, and ship one change or a queue of issues.",
       "source": {
         "source": "local",
         "path": "./"

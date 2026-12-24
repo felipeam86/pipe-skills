@@ -1,5 +1,3 @@
 .DS_Store
-.claude/*
-!.claude/skills/
-.claude/skills/*
-!.claude/skills/release
+.claude/launch.json
+.claude/worktrees/

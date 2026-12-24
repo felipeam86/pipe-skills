@@ -1,6 +1,6 @@
 {
   "name": "pipe-skills",
-  "description": "Write a Linear or GitHub issue as its own spec, implement it in reviewed steps, ship it, or work through a whole Todo queue on its own.",
+  "description": "Plan work in Linear or GitHub Issues, implement an issue in reviewed steps, and ship one change or a queue of issues.",
   "author": {
     "name": "Felipe Aguirre"
   },
@@ -13,6 +13,5 @@
     "spec"
   ],
   "license": "MIT",
-  "hooks": "./hooks/claude.json",
-  "repository": "https://github.com/felipeam86/pipe-skills"
+  "hooks": "./hooks/claude.json"
 }

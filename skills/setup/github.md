@@ -1,13 +1,13 @@
 # Set up GitHub
 
-The tracker file `trackers/github.md` owns the tracker line, the state names, the map line, and the operations; this file holds only what a setup checks and fixes.
+The tracker file `<plugin root>/trackers/github.md` owns the tracker line, the state names, the map line, and the operations; this file holds only what a setup checks and fixes.
 
 ## Requirements
 
 - The repository has a GitHub remote: `gh repo view` answers. The fix is by hand: create the repository on GitHub and push the target branch, for example `gh repo create <owner>/<name> --source . --push`.
 - `gh` has the `project` scope: `gh auth status` lists it. The fix is by hand, because it opens the browser: `! gh auth refresh -h github.com -s project`.
 - The GitHub project exists, and it is linked to the repository when both have the same owner. GitHub links a project only to a repository of its own owner; a project of another owner still holds the issues as items.
-- `Status` has an option for each of the five states of **Project fields** in `trackers/github.md`, by its name or by the map line, and each state has its own option: when `Backlog` and `Todo` share one, the loop takes a parked issue again.
+- `Status` has an option for each of the five states of **Project fields** in `<plugin root>/trackers/github.md`, by its name or by the map line, and each state has its own option: when `Backlog` and `Todo` share one, the loop takes a parked issue again.
 - A `Priority` field with at least one option exists. It is optional: without it, the queue goes by issue number.
 - Report, and do not change, the workflows that are off: `query { node(id: <project-node-id>) { ... on ProjectV2 { workflows(first: 20) { nodes { name enabled } } } } }`. The API can only read them, and an organization can refuse even the read. `Item closed` and `Pull request merged` set `Done`; `Auto-close issue` closes an issue at `Done`.
 
