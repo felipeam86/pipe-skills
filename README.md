@@ -17,7 +17,7 @@ Run `/pipe-skills:setup` in the project. It asks for Linear or GitHub Issues, ch
 
 ## Session names
 
-When you type `implement`, `assess`, `review`, `ship`, or `prd` with an issue, a hook of the plugin names the session `/<skill> <ISSUE-N> - <Issue title>`, for example `/assess GH-12 - Add the away skill to prepare work that Claude does alone while the user is away`. The hook needs `python3`. For a Linear issue, it reads the title with the key in the `LINEAR_API_KEY` environment variable, and without a key the name is `/<skill> <ISSUE-N>`. A skill that Claude starts by itself, such as each issue of `autonomous-loop`, does not rename the session, because Claude Code fires the hook only on a prompt that you type.
+When you type `implement`, `assess`, `review`, `ship`, or `define` with an issue, a hook of the plugin names the session `/<skill> <ISSUE-N> - <Issue title>`, for example `/assess GH-12 - Add the away skill to prepare work that Claude does alone while the user is away`. The hook needs `python3`. For a Linear issue, it reads the title with the key in the `LINEAR_API_KEY` environment variable, and without a key the name is `/<skill> <ISSUE-N>`. A skill that Claude starts by itself, such as each issue of `autopilot`, does not rename the session, because Claude Code fires the hook only on a prompt that you type.
 
 ## Skills
 
@@ -26,13 +26,15 @@ The pipeline:
 | Skill | What it does | Example |
 |---|---|---|
 | `setup` | Makes a project ready: the tracker line in `CLAUDE.md`, and the team with its project or initiative, or the GitHub project, with its states and priority. | `/pipe-skills:setup` |
-| `prd` | Files an issue that is the specification of its own implementation in the outcome it serves, or a new outcome, or updates one after the plan changes. | `/pipe-skills:prd file an issue for the CSV export we just discussed` |
+| `define` | Files an issue that is the specification of its own implementation in the outcome it serves, or a new outcome, or updates one after the plan changes. | `/pipe-skills:define file an issue for the CSV export we just discussed` |
 | `assess` | Judges whether one `Backlog` or `Todo` issue still matches the code and its goal, and gives a verdict with the evidence. It changes nothing: after your go, the session applies the verdict and posts the review comment. | `/pipe-skills:assess #42` |
 | `implement` | Implements one issue in a worktree, commits each validated step, reviews with fresh reviewers until no finding is worth another round, and stops at the merge gate. | `/pipe-skills:implement ACM-42` or `/pipe-skills:implement #42` |
 | `review` | Reviews a pull request or a branch, and gives a merge verdict first. | `/pipe-skills:review 118` |
 | `ship` | Squash-merges, updates the branch with a merge only when GitHub refuses the merge, closes the issue, files only the follow-ups that earn an issue, and removes only the worktree and the branch that the workflow made. | `/pipe-skills:ship ACM-42` |
 | `sweep` | Runs `assess` on every `Backlog` and `Todo` issue, or on the issues you name, reports the verdicts, and applies only the ones you approve: a review comment, a rewrite, a close, or a cancel. | `/pipe-skills:sweep` or `/pipe-skills:sweep #42` |
-| `autonomous-loop` | Implements and ships the issues you name, or every issue of one project in `Todo` state, with no stop for you, from the highest priority, one fresh subagent per issue. It skips an issue that `assess` finds not current, and changes nothing on it. | `/pipe-skills:autonomous-loop` |
+| `autopilot` | Implements and ships the issues you name, or every issue of one project in `Todo` state, with no stop for you, from the highest priority, one fresh subagent per issue. It skips an issue that `assess` finds not current, and changes nothing on it. | `/pipe-skills:autopilot` |
+
+`/prd` is now `/define`, and `/autonomous-loop` is now `/autopilot`.
 
 Working style:
 
@@ -84,15 +86,15 @@ stateDiagram-v2
   }
   [*] --> s1
   s1 --> s2: you ask for an opinion (/advise)
-  s1 --> s3: you run /prd
+  s1 --> s3: you run /define
   s1 --> s4: you ask for an interview (/interview)
   s1 --> s5: you ask for a walkthrough (/walkthrough)
-  s2 --> s3: you run /prd
+  s2 --> s3: you run /define
   s2 --> s4: you ask for an interview (/interview)
   s2 --> s5: you ask for a walkthrough (/walkthrough)
   s3 --> s7: you give the go, Claude files the issue
-  s4 --> s3: you run /prd
-  s5 --> s3: you run /prd
+  s4 --> s3: you run /define
+  s5 --> s3: you run /define
   s5 --> s4: you ask for an interview (/interview)
   s7 --> s9: you run /implement
   s9 --> s10: a discovery changes the plan
@@ -124,7 +126,7 @@ stateDiagram-v2
 
 ### The full lifecycle
 
-Everything else that can happen to an issue: `autonomous-loop` runs the work without you, `assess` and `sweep` check a waiting issue against the code, and `ship` warns you when the review is not clean.
+Everything else that can happen to an issue: `autopilot` runs the work without you, `assess` and `sweep` check a waiting issue against the code, and `ship` warns you when the review is not clean.
 
 ```mermaid
 ---
@@ -166,26 +168,26 @@ stateDiagram-v2
   }
   [*] --> s1
   s1 --> s2: you ask for an opinion (/advise)
-  s1 --> s3: you run /prd
+  s1 --> s3: you run /define
   s1 --> s4: you ask for an interview (/interview)
   s1 --> s5: you ask for a walkthrough (/walkthrough)
-  s2 --> s3: you run /prd
+  s2 --> s3: you run /define
   s2 --> s4: you ask for an interview (/interview)
   s2 --> s5: you ask for a walkthrough (/walkthrough)
   s3 --> s7: you give the go, Claude files the issue
-  s4 --> s3: you run /prd
-  s5 --> s3: you run /prd
+  s4 --> s3: you run /define
+  s5 --> s3: you run /define
   s5 --> s4: you ask for an interview (/interview)
-  s7 --> s11: /autonomous-loop takes it, /assess says current or you run /implement
+  s7 --> s11: /autopilot takes it, /assess says current or you run /implement
   s7 --> s17: the subagent judges it not worth its cost
-  s7 --> s8: /autonomous-loop skips it, /assess says not current
+  s7 --> s8: /autopilot skips it, /assess says not current
   s7 --> s9: you run /assess or /sweep
   s11 --> s12: a discovery changes the plan
   s11 --> s13: the steps are committed, a fresh reviewer starts
   s17 --> s7: you move it back to Todo
   s17 --> s11: you run /implement
   s17 --> s18: you run /assess or /sweep
-  s8 --> s11: /autonomous-loop takes it, /assess says current or you run /implement
+  s8 --> s11: /autopilot takes it, /assess says current or you run /implement
   s8 --> s17: the subagent judges it not worth its cost
   s8 --> s9: you run /assess or /sweep
   s9 --> s7: you reject it or you approve current or drifted
@@ -198,8 +200,8 @@ stateDiagram-v2
   s18 --> s17: you reject it or you approve current or drifted
   s18 --> s20: you approve superseded or obsolete
   s18 --> s22: you approve done
-  s25 --> s23: the subagent ships it [in /autonomous-loop] or you run /ship and give the go
-  s14 --> s23: the subagent ships it [in /autonomous-loop]
+  s25 --> s23: the subagent ships it [in /autopilot] or you run /ship and give the go
+  s14 --> s23: the subagent ships it [in /autopilot]
   s14 --> s11: you answer, the work continues
   s14 --> s15: you run /ship
   s15 --> s11: you answer, the work continues

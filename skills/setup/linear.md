@@ -8,7 +8,7 @@ The tracker file `trackers/linear.md` owns the tracker line, the state names and
 - The team exists: `get_team` with its key. The MCP cannot create a team: the user creates it in Linear.
 - The workflow of the team has the states of **Operations** in `trackers/linear.md`: `list_issue_statuses` with the team. `In Review` is not in the default workflow of a team. The MCP cannot create a state: the user adds it in the settings of the team, under the workflow, in the `Started` group.
 - In the project form, the project exists in the team: `list_projects` with the team and its name.
-- In the initiative form, the initiative exists: `get_initiative` with its name. Each project that **List the outcomes** of `trackers/linear.md` gives holds the team: `list_projects` with `initiative` and `fields` that hold `teams`. An initiative with no project is ready, because `pipe-skills:prd` files its first outcome.
+- In the initiative form, the initiative exists: `get_initiative` with its name. Each project that **List the outcomes** of `trackers/linear.md` gives holds the team: `list_projects` with `initiative` and `fields` that hold `teams`. An initiative with no project is ready, because `pipe-skills:define` files its first outcome.
 
 ## Setup
 

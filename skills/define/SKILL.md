@@ -1,10 +1,10 @@
 ---
-name: prd
-description: Create an outcome, or an issue that is the specification for its own implementation, or update one after the plan changes, in Linear or GitHub Issues. For a project whose CLAUDE.md names where it tracks work. Use when the user says "create an issue for this effort", "push this as an issue", "update issue ABC-123", "update issue #42", "track this in an issue", or runs /pipe-skills:prd in such a project.
+name: define
+description: Create an outcome, or an issue that is the specification for its own implementation, or update one after the plan changes, in Linear or GitHub Issues. For a project whose CLAUDE.md names where it tracks work. Use when the user says "create an issue for this effort", "push this as an issue", "update issue ABC-123", "update issue #42", "track this in an issue", or runs /pipe-skills:define in such a project.
 disable-model-invocation: false
 ---
 
-# Issue as PRD
+# Define an issue
 
 An issue is the specification for its implementation: the design and the plan live in the issue, not in a document in the repository.
 
@@ -28,7 +28,7 @@ The issue says what the work must achieve and what it is worth, not how to build
 
 The design, added when the work starts: **State** (what exists today), **Options** (when there is more than one path), **Plan** (only the steps the user decided, in order), **Context** (the decisions and what else a reader needs).
 
-Drop a section that holds nothing. File the issue in its outcome, assigned to the user, in state `Todo`, with its priority and its "blocked by" relations, so that `pipe-skills:autonomous-loop` takes the issues in the correct order. Give the identifier and the URL, and offer to run `pipe-skills:implement`.
+Drop a section that holds nothing. File the issue in its outcome, assigned to the user, in state `Todo`, with its priority and its "blocked by" relations, so that `pipe-skills:autopilot` takes the issues in the correct order. Give the identifier and the URL, and offer to run `pipe-skills:implement`.
 
 ## Update
 

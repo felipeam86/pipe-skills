@@ -5,7 +5,7 @@ import subprocess
 import sys
 import urllib.request
 
-SKILLS = ("implement", "assess", "review", "ship", "prd")
+SKILLS = ("implement", "assess", "review", "ship", "define")
 COMMAND = re.compile(r"^\s*/(?:pipe-skills:)?(" + "|".join(SKILLS) + r")(?:\s+(.*))?$", re.S)
 GITHUB = re.compile(r"^(?:GH-|#)?(\d+)$", re.I)
 LINEAR = re.compile(r"^[A-Z][A-Z0-9]*-\d+$", re.I)

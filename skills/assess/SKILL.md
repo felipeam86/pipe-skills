@@ -51,7 +51,7 @@ These steps never run in your own run. A session or `pipe-skills:sweep` runs the
 
 1. Run the change of the verdict:
    - `current`: no change.
-   - `drifted`: rewrite the description with the proposed text and `pipe-skills:final-state`, as the Update of `pipe-skills:prd` says.
+   - `drifted`: rewrite the description with the proposed text and `pipe-skills:final-state`, as the Update of `pipe-skills:define` says.
    - `done`: **Close**.
    - `superseded`: **Cancel**, as a duplicate when the other issue holds the same work.
    - `obsolete`: **Cancel**.
