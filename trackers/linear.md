@@ -1,11 +1,11 @@
 # Linear tracker
 
-The project `CLAUDE.md` names the team and the scope of the work, in one of two forms, which the word after `Linear` tells apart:
+The tracker line is in the root `AGENTS.md`, or in the root `CLAUDE.md` when `AGENTS.md` has none. It names the team and the scope of the work, in one of two forms, which the word after `Linear` tells apart:
 
 - `- Track work in the Linear project **Acme Web** of the team `ACM`.` One project holds the work, and an outcome is a milestone of that project.
 - `- Track work in the Linear initiative **Web Platform** of the team `ACM`.` The projects directly under the initiative hold the work, not the projects of its child initiatives, and an outcome is one of those projects. An issue gets no milestone in this form, because the user sets milestones by hand.
 
-Use the tools of the Linear MCP server; load them with ToolSearch first. The state parameter of `save_issue` is `state`, never `status`. When no Linear MCP tool is found, or the team has no state that a step needs, stop and name `pipe-skills:setup`.
+Use the tools of the Linear MCP server; in Claude Code, load them with ToolSearch first. The state parameter of `save_issue` is `state`, never `status`. When no Linear MCP tool is found, or the team has no state that a step needs, stop and name `pipe-skills:setup`.
 
 ## Identifier
 

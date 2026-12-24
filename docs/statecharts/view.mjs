@@ -47,7 +47,7 @@ const labels = {
   YouMoveItBackToTodo: "you move it back to Todo",
   ADiscoveryChangesThePlan: "a discovery changes the plan",
   TheIssueIsRewritten: "the issue is rewritten (/final-state)",
-  TheStepsAreCommitted: "the steps are committed, a fresh reviewer starts",
+  TheStepsAreCommitted: "the steps are committed, a fresh agent reviews, else this session does",
   TheReviewFindsWorkToFix: "a finding is worth another round",
   TheFindingsComeBackInOneArea: "findings come back in one area, Claude changes its method",
   TheReviewIsClean: "no finding is worth another round",

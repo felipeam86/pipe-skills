@@ -1,19 +1,38 @@
 # pipe-skills
 
-A Claude Code plugin that runs a spec-to-ship pipeline on Linear or on GitHub Issues. An issue is the specification. Claude implements it in validated, committed steps, has a fresh reviewer check the work until no finding is worth another round, and stops at the merge gate. When you are ready, Claude squash-merges the work and closes the issue. It can also work through a whole `Todo` queue on its own, one issue after another.
+A plugin for Claude Code, Codex and Cursor that runs a spec-to-ship pipeline on Linear or on GitHub Issues. An issue is the specification. Claude implements it in validated, committed steps, has a fresh reviewer check the work (a review in the same session when the agent has no subagents) until no finding is worth another round, and stops at the merge gate. When you are ready, Claude squash-merges the work and closes the issue. It can also work through a whole `Todo` queue on its own, one issue after another.
 
 The plugin also has the working-style skills that the pipeline relies on: give an opinion without changing anything, interview you for a spec, keep documents at their final state, turn corrections into lasting rules, and prepare work that Claude does alone while you are away.
 
 ## Install
 
-```
+Claude Code:
+
+```text
 /plugin marketplace add felipeam86/pipe-skills
 /plugin install pipe-skills@pipe-skills
 ```
 
+Codex:
+
+```sh
+codex plugin marketplace add felipeam86/pipe-skills
+codex plugin add pipe-skills@pipe-skills
+```
+
+Cursor:
+
+```sh
+cursor-agent plugin marketplace add https://github.com/felipeam86/pipe-skills
+```
+
+Then install `pipe-skills` from the marketplace in **Customize**.
+
+Start a skill with `/pipe-skills:<skill>` in Claude Code, `$<skill>` in Codex, and `/<skill>` in Cursor. The examples below use the Claude Code form. In Cursor, `/review` collides with the built-in review command: choose `/review` from `pipe-skills`.
+
 ## Setup
 
-Run `/pipe-skills:setup` in the project. It asks for Linear or GitHub Issues, checks what the tracker needs, fixes what it can after your go, and writes the line of the project `CLAUDE.md` that names where the work lives. On Linear, that line names one project, or one initiative whose projects are the outcomes of the work. Both trackers use the `gh` CLI when the repository has a GitHub remote.
+Run `setup` in the project. It asks for Linear or GitHub Issues, checks what the tracker needs, fixes what it can after your go, and writes the line that names where the work lives, in the project `AGENTS.md` or `CLAUDE.md`. On Linear, that line names one project, or one initiative whose projects are the outcomes of the work. Both trackers use the `gh` CLI when the repository has a GitHub remote.
 
 ## Session names
 
@@ -25,7 +44,7 @@ The pipeline:
 
 | Skill | What it does | Example |
 |---|---|---|
-| `setup` | Makes a project ready: the tracker line in `CLAUDE.md`, and the team with its project or initiative, or the GitHub project, with its states and priority. | `/pipe-skills:setup` |
+| `setup` | Makes a project ready: the tracker line in `AGENTS.md` or `CLAUDE.md`, and the team with its project or initiative, or the GitHub project, with its states and priority. | `/pipe-skills:setup` |
 | `define` | Files an issue that is the specification of its own implementation in the outcome it serves, or a new outcome, or updates one after the plan changes. | `/pipe-skills:define file an issue for the CSV export we just discussed` |
 | `assess` | Judges whether one `Backlog` or `Todo` issue still matches the code and its goal, and gives a verdict with the evidence. It changes nothing: after your go, the session applies the verdict and posts the review comment. | `/pipe-skills:assess #42` |
 | `implement` | Implements one issue in a worktree, commits each validated step, reviews with fresh reviewers until no finding is worth another round, and stops at the merge gate. | `/pipe-skills:implement ACM-42` or `/pipe-skills:implement #42` |
@@ -98,7 +117,7 @@ stateDiagram-v2
   s5 --> s4: you ask for an interview (/interview)
   s7 --> s9: you run /implement
   s9 --> s10: a discovery changes the plan
-  s9 --> s11: the steps are committed, a fresh reviewer starts
+  s9 --> s11: the steps are committed, a fresh agent reviews, else this session does
   s10 --> s9: the issue is rewritten (/final-state)
   s11 --> s9: findings come back in one area, Claude changes its method or a finding is worth another round
   s11 --> s14: no finding is worth another round
@@ -185,7 +204,7 @@ stateDiagram-v2
   s7 --> s8: you run /assess or /sweep
   s7 --> s9: /autopilot skips it (authorized), /assess says not current
   s11 --> s12: a discovery changes the plan
-  s11 --> s13: the steps are committed, a fresh reviewer starts
+  s11 --> s13: the steps are committed, a fresh agent reviews, else this session does
   s18 --> s7: you move it back to Todo
   s18 --> s11: you run /implement
   s18 --> s19: you run /assess or /sweep

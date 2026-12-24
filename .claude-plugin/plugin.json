@@ -12,5 +12,7 @@
     "autonomous",
     "spec"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "hooks": "./hooks/claude.json",
+  "repository": "https://github.com/felipeam86/pipe-skills"
 }

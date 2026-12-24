@@ -6,6 +6,6 @@ disable-model-invocation: false
 
 # Advise
 
-Change nothing: do not use Edit, Write, or NotebookEdit, and do not run a command that changes state. Read and search as much as you need, with subagents for wide reading.
+Change nothing: do not edit or write a file, and do not run a command that changes state. Read and search as much as you need, with subagents for wide reading when they are available.
 
 Answer the question that was asked, honestly, in short and simple words. Say what you are not sure about, and give one recommendation. The user gives the go on a later turn, and a go for one step is not a go for the next.

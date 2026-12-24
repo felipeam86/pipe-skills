@@ -69,6 +69,7 @@ TheIssueIsRewritten ==
     /\ sub = "replanning" /\ Move("In Progress", "building")
     /\ UNCHANGED rest
 
+\* implement reviews with a fresh agent when subagents are available, and in the same session when they are not. Both ways reach the same states.
 TheStepsAreCommitted ==
     /\ sub = "building" /\ Move("In Progress", "reviewing")
     /\ UNCHANGED rest

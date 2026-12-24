@@ -1,0 +1,24 @@
+{
+  "name": "pipe-skills",
+  "description": "Write a Linear or GitHub issue as its own spec, implement it in reviewed steps, ship it, or work through a whole Todo queue on its own.",
+  "author": {
+    "name": "Felipe Aguirre"
+  },
+  "repository": "https://github.com/felipeam86/pipe-skills",
+  "license": "MIT",
+  "keywords": [
+    "linear",
+    "github",
+    "workflow",
+    "code-review",
+    "autonomous",
+    "spec"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "pipe-skills",
+    "shortDescription": "Write a Linear or GitHub issue as its own spec, implement it in reviewed steps, ship it, or work through a whole Todo queue on its own.",
+    "developerName": "Felipe Aguirre",
+    "category": "productivity"
+  }
+}

@@ -4,7 +4,7 @@
     "name": "Felipe Aguirre"
   },
   "metadata": {
-    "description": "A spec-to-ship pipeline on Linear or GitHub Issues for Claude Code, plus the working-style skills that keep it honest."
+    "description": "A spec-to-ship pipeline on Linear or GitHub Issues for Claude Code, Codex and Cursor, plus working-style skills."
   },
   "plugins": [
     {

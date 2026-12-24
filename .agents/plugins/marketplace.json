@@ -1,0 +1,20 @@
+{
+  "name": "pipe-skills",
+  "interface": {
+    "displayName": "pipe-skills"
+  },
+  "plugins": [
+    {
+      "name": "pipe-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "productivity"
+    }
+  ]
+}
