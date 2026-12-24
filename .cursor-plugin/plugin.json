@@ -1,5 +1,6 @@
 {
   "name": "pipe-skills",
+  "version": "0.1.0",
   "description": "Plan work in Linear or GitHub Issues, implement an issue in reviewed steps, and ship one change or a queue of issues.",
   "author": {
     "name": "Felipe Aguirre"
