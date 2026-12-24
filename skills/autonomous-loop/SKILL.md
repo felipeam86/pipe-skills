@@ -14,7 +14,7 @@ You are the orchestrator. You do not read, write, or review code. The project `C
 - Freeze the queue at the start. An issue created during the run is often a follow-up that the user has not read yet.
 - Read the target branch (the branch the user is on) and the repository root.
 
-State the queue in one line per issue, then start. The call of this skill authorizes, for the issues in the queue only, to push, merge, close the issue, and delete the branch and the worktree. It does not authorize a version bump, a tag, or a release.
+State the queue in one line per issue, then start. The call of this skill authorizes, for the issues in the queue only, to push, merge, close the issue, and delete the branch and the worktree that the loop made. It does not authorize a version bump, a tag, or a release.
 
 ## Run
 
@@ -23,7 +23,7 @@ One issue at a time, because each one merges into the target branch before the n
 1. Skip it when it is no longer `Todo`, or when it has an open blocker.
 2. Start a fresh subagent with the Agent tool: `isolation: "worktree"`, the model of this session, and the prompt below. Do not fork, so that the subagent starts clean.
 3. End the turn and wait for its notification. When it ends without its report, ask it for the report with SendMessage.
-4. Record its report, and remove its worktree when the harness did not. A worktree that the Agent tool made is locked: remove it with `git worktree remove -f -f`.
+4. Record its report, and remove its worktree when the harness did not and the work is preserved: the result is `shipped`, or the worktree has no uncommitted change and no commit that a remote branch lacks. Keep any other worktree and name it in the report. A worktree that the Agent tool made is locked: remove it with `git worktree remove -f -f`.
 
 A result other than `shipped` does not stop the loop. When a guard or a tool stops a subagent, start one more subagent for the same issue. When the same failure stops three issues in a row, the failure is in the environment: end the loop. At the end, take the issues skipped for a blocker once more when they have no open blocker now. An issue skipped for its verdict waits for the user.
 
@@ -36,7 +36,7 @@ A result other than `shipped` does not stop the loop. When a guard or a tool sto
 > - You already run in a worktree. Do not call EnterWorktree: name the branch as the tracker file says, and check it out as the implement skill says.
 > - Never ask the user. When the issue leaves a choice open, take the option that changes the least and is easiest to reverse, and record it in an issue comment. Stop only when the issue does not say what to build.
 > - Fix the findings in the branch as the implement skill says, and file a new issue only by step 4 of the ship skill. Where the implement skill asks the user after 3 review rounds, stop the loop of reviews and ship.
-> - Ship without waiting for a go. Rebase when the branch holds only your commits. Mark the pull request ready, watch its checks with one background watcher, and fix a failed check at most three times. Do not remove your worktree, and do not run step 6 of the ship skill: the orchestrator does it in `<root>`.
+> - Ship without waiting for a go. Never rebase: merge `origin/<target>` into the branch only when GitHub refuses the merge, and push with no force. Mark the pull request ready, watch its checks with one background watcher, and fix a failed check at most three times. Do not remove your worktree, and do not run step 6 of the ship skill: the orchestrator does it in `<root>`.
 > - When the environment fails (a login, a registry, a credential), stop and name the command that fixes it.
 >
 > End with this report and nothing more, at most ten lines: the result (`shipped`, `skipped: verdict <verdict>`, `skipped: not worth it`, `stopped at merge gate`, `stopped before work`, or `stopped by guard`), the reason when it did not ship, the pull request, the merge commit, the decisions you recorded, the issues you filed or added a case to, your branch, and your worktree path.
