@@ -28,7 +28,7 @@ The issue says what the work must achieve and what it is worth, not how to build
 
 The design, added when the work starts: **State** (what exists today), **Options** (when there is more than one path), **Plan** (only the steps the user decided, in order), **Context** (the decisions and what else a reader needs).
 
-Drop a section that holds nothing. File the issue in its outcome, assigned to the user, in state `Todo`, with its priority and its "blocked by" relations, so that `pipe-skills:autopilot` takes the issues in the correct order. Give the identifier and the URL, and offer to run `pipe-skills:implement`.
+Drop a section that holds nothing. File the issue in its outcome, assigned to the user, in state `Todo`, with its priority and its "blocked by" relations, so that `pipe-skills:autopilot` takes the issues in the correct order. Leave the label `autopilot` to the user: it is the authorization to merge unattended, and only the user gives it. Give the identifier and the URL, and offer to run `pipe-skills:implement`.
 
 ## Update
 

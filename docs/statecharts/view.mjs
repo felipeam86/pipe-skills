@@ -18,6 +18,7 @@ const where = {
 };
 export const state = (v) => {
   if (v.sub === "stuck" && v.warned) return ["In Progress", "Warned the review is not clean"];
+  if (v.sub === "unconfirmed") return [v.status, "Unmerged, authorization unconfirmed"];
   if (v.sub === "verdicts") return [v.status, "Verdicts shown to you"];
   return where[v.sub];
 };
@@ -25,7 +26,7 @@ export const state = (v) => {
 const phase = {
   idea: "talk", advice: "talk", walkthrough: "talk", interview: "talk", draft: "specify",
   waiting: "specify", backlog: "specify", skipped: "specify",
-  building: "build", replanning: "build", stuck: "build",
+  building: "build", replanning: "build", stuck: "build", unconfirmed: "build",
   reviewing: "review", gate: "review", done: "ship",
   verdicts: "sweep", closed: "sweep", canceled: "sweep",
 };
@@ -40,8 +41,8 @@ const labels = {
   YouRunDefine: "you run /define",
   YouGiveTheGoToFile: "you give the go, Claude files the issue",
   YouRunImplement: "you run /implement",
-  TheAutopilotTakesIt: "/autopilot takes it, /assess says current",
-  TheAutopilotSkipsAStaleIssue: "/autopilot skips it, /assess says not current",
+  TheAutopilotTakesIt: "/autopilot takes it (you named it or it has the autopilot label), /assess says current",
+  TheAutopilotSkipsAStaleIssue: "/autopilot skips it (authorized), /assess says not current",
   TheSubagentJudgesItNotWorthIt: "the subagent judges it not worth its cost",
   YouMoveItBackToTodo: "you move it back to Todo",
   ADiscoveryChangesThePlan: "a discovery changes the plan",
@@ -53,7 +54,9 @@ const labels = {
   TheReviewDoesNotConverge: "3 rounds pass, or the method needs you, Claude asks you",
   YouAnswerAndTheWorkContinues: "you answer, the work continues",
   YouRunShipAndGiveTheGo: "you run /ship and give the go",
-  TheSubagentShipsIt: "the subagent ships it [in /autopilot]",
+  TheSubagentShipsIt: "the subagent confirms the project and label again, and ships it [in /autopilot]",
+  TheAuthorizationIsNotConfirmed: "the subagent cannot confirm the project and label, it does not merge",
+  YouRunShipAfterTheLoop: "you run /ship",
   ClaudeWarnsTheReviewIsNotClean: "you run /ship",
   YouGiveTheGoAnyway: "you give the go anyway",
   YouRunAssessOrSweep: "you run /assess or /sweep",

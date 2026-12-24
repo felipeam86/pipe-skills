@@ -1,10 +1,12 @@
 ---
 name: away
-description: Prepare work that Claude does alone while the user is away for hours, then do it. Use only when the user runs /pipe-skills:away.
-disable-model-invocation: true
+description: Prepare work that Claude does alone while the user is away for hours, then do it. Use when the user is about to leave, or runs /pipe-skills:away.
+disable-model-invocation: false
 ---
 
 # Away
+
+This skill gives no permission to merge. For a queue that the user wants implemented and merged while away, suggest `pipe-skills:autopilot`.
 
 The user is about to leave, and no one answers until they return. A blocker found after they leave costs the whole absence, so find each one now, while the user can still remove it.
 

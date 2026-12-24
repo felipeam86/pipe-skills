@@ -32,7 +32,7 @@ The pipeline:
 | `review` | Reviews a pull request or a branch, and gives a merge verdict first. | `/pipe-skills:review 118` |
 | `ship` | Squash-merges, updates the branch with a merge only when GitHub refuses the merge, closes the issue, files only the follow-ups that earn an issue, and removes only the worktree and the branch that the workflow made. | `/pipe-skills:ship ACM-42` |
 | `sweep` | Runs `assess` on every `Backlog` and `Todo` issue, or on the issues you name, reports the verdicts, and applies only the ones you approve: a review comment, a rewrite, a close, or a cancel. | `/pipe-skills:sweep` or `/pipe-skills:sweep #42` |
-| `autopilot` | Implements and ships the issues you name, or every issue of one project in `Todo` state, with no stop for you, from the highest priority, one fresh subagent per issue. It skips an issue that `assess` finds not current, and changes nothing on it. | `/pipe-skills:autopilot` |
+| `autopilot` | Implements and ships the issues you name, or with no names the `Todo` issues of one project that have the label `autopilot`, with no stop for you, from the highest priority, one fresh subagent per issue. It fixes the queue at the start, and shows it without a start when you ask for a preview. Before each merge it confirms the project and the label again, and leaves the issue unmerged when it cannot. It skips an issue that `assess` finds not current, and changes nothing on it. It reports the issues as shipped, skipped and unresolved. | `/pipe-skills:autopilot` or `/pipe-skills:autopilot #42 #43` |
 
 `/prd` is now `/define`, and `/autonomous-loop` is now `/autopilot`.
 
@@ -45,7 +45,7 @@ Working style:
 | `interview` | Interviews you in depth to write a specification. | `/pipe-skills:interview the onboarding redesign` |
 | `final-state` | Edits a document, an issue, or a comment so that it states only the settled decision, removes traces of previous ones, and keeps the rationale. | `/pipe-skills:final-state docs/design.md` |
 | `promote-rule` | Turns a correction you just made into a durable rule, at the level it governs. | `/pipe-skills:promote-rule` |
-| `away` | Before you leave Claude to work alone for hours, proves each access the work needs, asks all its questions at once, and tells you when you can go. | `/pipe-skills:away migrate the app tonight; I can't answer questions` |
+| `away` | Gives no permission to merge: for that, use `autopilot`. Before you leave Claude to work alone for hours, proves each access the work needs, asks all its questions at once, and tells you when you can go. | `/pipe-skills:away migrate the app tonight; I can't answer questions` |
 
 ## How the skills fit together
 
@@ -126,7 +126,7 @@ stateDiagram-v2
 
 ### The full lifecycle
 
-Everything else that can happen to an issue: `autopilot` runs the work without you, `assess` and `sweep` check a waiting issue against the code, and `ship` warns you when the review is not clean.
+Everything else that can happen to an issue: `autopilot` runs the work without you, only for an issue you named or that has the `autopilot` label, and leaves it unmerged when it cannot confirm that again before the merge, `assess` and `sweep` check a waiting issue against the code, and `ship` warns you when the review is not clean.
 
 ```mermaid
 ---
@@ -142,8 +142,8 @@ stateDiagram-v2
   }
   state "Todo" as s6 {
     s7: Waiting
-    s8: Skipped, verdict in the loop report
-    s9: Verdicts shown to you
+    s8: Verdicts shown to you
+    s9: Skipped, verdict in the loop report
   }
   state "In Progress" as s10 {
     s11: Building in steps
@@ -151,20 +151,22 @@ stateDiagram-v2
     s13: Under review
     s14: Stopped, Claude asks you
     s15: Warned the review is not clean
+    s16: Unmerged, authorization unconfirmed
   }
-  state "Backlog" as s16 {
-    s17: Judged not worth it
-    s18: Verdicts shown to you
+  state "Backlog" as s17 {
+    s18: Judged not worth it
+    s19: Verdicts shown to you
   }
-  state "Canceled" as s19 {
-    s20: Canceled
+  state "Canceled" as s20 {
+    s21: Canceled
   }
-  state "Done" as s21 {
-    s22: Closed, the code already does it
-    s23: Merged and closed
+  state "Done" as s22 {
+    s23: Closed, the code already does it
+    s24: Merged and closed
   }
-  state "In Review" as s24 {
-    s25: At the merge gate
+  state "In Review" as s25 {
+    s26: At the merge gate
+    s27: Unmerged, authorization unconfirmed
   }
   [*] --> s1
   s1 --> s2: you ask for an opinion (/advise)
@@ -178,34 +180,38 @@ stateDiagram-v2
   s4 --> s3: you run /define
   s5 --> s3: you run /define
   s5 --> s4: you ask for an interview (/interview)
-  s7 --> s11: /autopilot takes it, /assess says current or you run /implement
-  s7 --> s17: the subagent judges it not worth its cost
-  s7 --> s8: /autopilot skips it, /assess says not current
-  s7 --> s9: you run /assess or /sweep
+  s7 --> s11: you run /implement or /autopilot takes it (you named it or it has the autopilot label), /assess says current
+  s7 --> s18: the subagent judges it not worth its cost
+  s7 --> s8: you run /assess or /sweep
+  s7 --> s9: /autopilot skips it (authorized), /assess says not current
   s11 --> s12: a discovery changes the plan
   s11 --> s13: the steps are committed, a fresh reviewer starts
-  s17 --> s7: you move it back to Todo
-  s17 --> s11: you run /implement
-  s17 --> s18: you run /assess or /sweep
-  s8 --> s11: /autopilot takes it, /assess says current or you run /implement
-  s8 --> s17: the subagent judges it not worth its cost
-  s8 --> s9: you run /assess or /sweep
-  s9 --> s7: you reject it or you approve current or drifted
-  s9 --> s20: you approve superseded or obsolete
-  s9 --> s22: you approve done
+  s18 --> s7: you move it back to Todo
+  s18 --> s11: you run /implement
+  s18 --> s19: you run /assess or /sweep
+  s8 --> s7: you reject it or you approve current or drifted
+  s8 --> s21: you approve superseded or obsolete
+  s8 --> s23: you approve done
+  s9 --> s11: /autopilot takes it (you named it or it has the autopilot label), /assess says current or you run /implement
+  s9 --> s18: the subagent judges it not worth its cost
+  s9 --> s8: you run /assess or /sweep
   s12 --> s11: the issue is rewritten (/final-state)
   s13 --> s11: findings come back in one area, Claude changes its method or a finding is worth another round
-  s13 --> s25: no finding is worth another round
+  s13 --> s26: no finding is worth another round
   s13 --> s14: 3 rounds pass, or the method needs you, Claude asks you
-  s18 --> s17: you reject it or you approve current or drifted
-  s18 --> s20: you approve superseded or obsolete
-  s18 --> s22: you approve done
-  s25 --> s23: the subagent ships it [in /autopilot] or you run /ship and give the go
-  s14 --> s23: the subagent ships it [in /autopilot]
+  s19 --> s18: you reject it or you approve current or drifted
+  s19 --> s21: you approve superseded or obsolete
+  s19 --> s23: you approve done
+  s26 --> s24: you run /ship and give the go or the subagent confirms the project and label again, and ships it [in /autopilot]
   s14 --> s11: you answer, the work continues
   s14 --> s15: you run /ship
+  s26 --> s27: the subagent cannot confirm the project and label, it does not merge
+  s14 --> s24: the subagent confirms the project and label again, and ships it [in /autopilot]
+  s14 --> s16: the subagent cannot confirm the project and label, it does not merge
   s15 --> s11: you answer, the work continues
-  s15 --> s23: you give the go anyway
+  s15 --> s24: you give the go anyway
+  s16 --> s14: you run /ship
+  s27 --> s26: you run /ship
   classDef purple fill:#f1e8ff,stroke:#7c4dcc,color:#3d2370
   classDef blue fill:#e6f0ff,stroke:#2f6fd6,color:#173a73
   classDef tan fill:#f5ecdc,stroke:#a6793a,color:#5a3e14
@@ -218,19 +224,21 @@ stateDiagram-v2
   class s4 purple
   class s5 purple
   class s7 blue
-  class s8 blue
-  class s9 tan
+  class s8 tan
+  class s9 blue
   class s11 orange
   class s12 orange
   class s13 yellow
   class s14 orange
   class s15 orange
-  class s17 blue
-  class s18 tan
-  class s20 tan
-  class s22 tan
-  class s23 teal
-  class s25 yellow
+  class s16 orange
+  class s18 blue
+  class s19 tan
+  class s21 tan
+  class s23 tan
+  class s24 teal
+  class s26 yellow
+  class s27 orange
 ```
 
 ## Review bar
